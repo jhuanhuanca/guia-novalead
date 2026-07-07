@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NovaLead — Educación, consultoría e innovación tecnológica. Más que aprender, evolucionar.">
+    <title>NovaLead — Más que aprender, evolucionar.</title>
+    <style>
+        :root {
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --text: #1a1d26;
+            --text-muted: #5c6370;
+            --border: #e8eaef;
+            --accent: #3d5a80;
+            --accent-soft: #eef2f7;
+            --green: #3d7a5c;
+            --green-soft: #e8f5ee;
+            --green-border: #c8e6d4;
+            --strategy: #5c4a7a;
+            --strategy-soft: #f0ecf5;
+            --page-pad: clamp(1.5rem, 5vw, 3rem);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app { display: flex; height: 100vh; overflow: hidden; }
+
+        .sidebar-index {
+            width: 260px;
+            flex-shrink: 0;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-index .sidebar-head {
+            padding: 1rem 1.125rem;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .sidebar-index h2 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .section-tab {
+            font-size: 0.75rem;
+            font-family: inherit;
+            text-align: left;
+            padding: 0.45rem 0.65rem;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .section-tab:hover { background: var(--accent-soft); color: var(--text); }
+
+        .section-tab.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .section-tab[data-section="estrategia"].active {
+            background: var(--strategy-soft);
+            border-color: var(--strategy);
+            color: var(--strategy);
+        }
+
+        .sidebar-index.mode-estrategia .sidebar-head { border-bottom-color: #e5dff0; }
+
+        .sidebar-index.mode-estrategia .sidebar-nav button.active {
+            background: var(--strategy-soft);
+            color: var(--strategy);
+            border-left-color: var(--strategy);
+        }
+
+        .sidebar-index.mode-estrategia .sidebar-nav li.green button.active {
+            background: var(--green-soft);
+            color: var(--green);
+            border-left-color: var(--green);
+        }
+
+        .sidebar-index.mode-estrategia .sidebar-nav button.active .nav-num { color: var(--strategy); }
+        .sidebar-index.mode-estrategia .sidebar-nav li.green button.active .nav-num { color: var(--green); }
+
+        .voice-tag {
+            display: inline-block;
+            font-size: 0.6875rem;
+            color: var(--strategy);
+            background: var(--strategy-soft);
+            padding: 0.25rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .narrative p { color: var(--text-muted); }
+        .narrative .lead { color: var(--text); font-size: 1rem; }
+
+        .funnel, .eco-stack {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            line-height: 2;
+            margin: 0.75rem 0;
+        }
+
+        .funnel .f-step, .eco-stack strong { color: var(--text); font-weight: 500; }
+        .funnel .f-arrow, .eco-stack .eco-arrow { color: var(--border); display: block; line-height: 1.2; }
+
+        .eco-stack .eco-item {
+            padding: 0.45rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eco-stack .eco-item:last-child { border-bottom: none; }
+        .eco-stack .eco-sub { font-size: 0.75rem; color: var(--strategy); }
+
+        .roadmap-item {
+            border-left: 2px solid var(--strategy);
+            padding-left: 0.875rem;
+            margin: 0.65rem 0;
+        }
+
+        .roadmap-item h3 { margin-top: 0; font-size: 0.875rem; }
+
+        .pilar-num {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--strategy);
+            margin-bottom: 0.35rem;
+        }
+
+        .dont-say {
+            background: #fff5f5;
+            border: 1px solid #f0d4d4;
+            border-radius: 5px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.75rem;
+        }
+
+        .dont-say strong { color: #a04040; }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem 0;
+            list-style: none;
+            margin: 0;
+        }
+
+        .sidebar-nav li { margin: 0; }
+
+        .sidebar-nav button {
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.8125rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            border-left: 2px solid transparent;
+            padding: 0.55rem 1.125rem;
+            cursor: pointer;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        .sidebar-nav button:hover { background: var(--accent-soft); color: var(--text); }
+
+        .sidebar-nav button.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            font-weight: 500;
+        }
+
+        .sidebar-nav .nav-num {
+            font-size: 0.6875rem;
+            color: var(--border);
+            font-variant-numeric: tabular-nums;
+            min-width: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-nav button.active .nav-num { color: var(--accent); opacity: 0.7; }
+        .sidebar-nav .nav-title { flex: 1; }
+
+        .sidebar-nav li.green-section-start {
+            border-top: 1px solid var(--green-border);
+            margin-top: 0.35rem;
+            padding-top: 0.35rem;
+        }
+
+        .sidebar-nav li.green button { background: rgba(232, 245, 238, 0.45); }
+        .sidebar-nav li.green button:hover { background: var(--green-soft); color: var(--text); }
+        .sidebar-nav li.green button.active {
+            background: var(--green-soft);
+            color: var(--green);
+            border-left-color: var(--green);
+        }
+        .sidebar-nav li.green button.active .nav-num { color: var(--green); opacity: 0.75; }
+        .sidebar-nav li.green .nav-num { color: #9bc4ad; }
+
+        .btn-sidebar-toggle {
+            display: none;
+            font-size: 0.75rem;
+            font-family: inherit;
+            color: var(--accent);
+            background: none;
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.65rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-sidebar-toggle:hover { background: var(--accent-soft); }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(26, 29, 38, 0.25);
+            z-index: 90;
+        }
+
+        .book {
+            flex: 1;
+            min-width: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.75rem var(--page-pad);
+            border-bottom: 1px solid var(--border);
+            background: rgba(248, 249, 251, 0.95);
+            backdrop-filter: blur(6px);
+            z-index: 10;
+        }
+
+        .book-header .logo { font-weight: 600; font-size: 0.875rem; letter-spacing: -0.02em; }
+        .book-header .logo span { color: var(--accent); }
+
+        .page-indicator {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pages-viewport,
+        .section-viewport {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .section-viewport { display: none; }
+        .section-viewport.active { display: block; }
+
+        .page {
+            position: absolute;
+            inset: 0;
+            padding: var(--page-pad);
+            padding-bottom: 5rem;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(24px);
+            transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+        }
+
+        .page.active { opacity: 1; visibility: visible; transform: translateX(0); }
+        .page.exit-left { transform: translateX(-24px); }
+
+        .page-inner {
+            max-width: 640px;
+            margin: 0 auto;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .page-inner.top { justify-content: flex-start; padding-top: 1rem; }
+
+        .page-num {
+            font-size: 0.6875rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 0.3rem 0.65rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.875rem;
+        }
+
+        h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 1.25rem 0 0.4rem;
+        }
+
+        p { font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+        .lead { font-size: 1rem; }
+        ul { margin: 0 0 0.75rem 1.15rem; color: var(--text-muted); font-size: 0.9375rem; }
+        li { margin-bottom: 0.3rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 0.75rem 0.875rem;
+        }
+
+        .card strong {
+            display: block;
+            font-size: 0.8125rem;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+
+        .card span { font-size: 0.75rem; color: var(--text-muted); }
+
+        .pills {
+            list-style: none;
+            margin: 0.5rem 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .pills li {
+            font-size: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.25rem 0.55rem;
+            border-radius: 4px;
+            margin: 0;
+        }
+
+        .flow {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.9;
+            text-align: center;
+            margin: 0.75rem 0;
+        }
+
+        .flow .step { color: var(--text); font-weight: 500; }
+        .flow .arrow { color: var(--border); }
+
+        .pillars {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1.25rem 1rem;
+            margin: 0.75rem 0;
+            text-align: center;
+            font-size: 0.8125rem;
+        }
+
+        .pillars .brand { font-weight: 600; color: var(--text); letter-spacing: 0.04em; margin-bottom: 0.5rem; }
+        .pillars .triple { color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+        .pillars .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.75rem 0; }
+        .pillars .col strong { display: block; color: var(--text); font-size: 0.8125rem; }
+        .pillars .col span { font-size: 0.7rem; color: var(--text-muted); }
+        .pillars .connector { color: var(--border); margin: 0.5rem 0; }
+
+        .domain {
+            border-left: 2px solid var(--accent-soft);
+            padding-left: 0.875rem;
+            margin: 0.75rem 0;
+        }
+
+        .domain h3 { margin-top: 0; }
+
+        .highlight {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .highlight p { color: var(--text); }
+
+        .cover { text-align: center; justify-content: center !important; }
+        .cover h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); margin-bottom: 0.5rem; }
+        .cover .slogan {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 500;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .cover .subtitle { font-size: 1rem; color: var(--text-muted); max-width: 30em; margin: 0 auto 2rem; }
+        .cover .hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 2rem; }
+
+        .not-list {
+            list-style: none;
+            margin: 1rem 0;
+            padding: 0;
+        }
+
+        .not-list li {
+            font-size: 0.9375rem;
+            color: var(--text-muted);
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .not-list li strong { color: var(--text); }
+
+        .killa-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--green);
+            background: var(--green-soft);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.35rem;
+            vertical-align: middle;
+        }
+
+        .note {
+            background: var(--green-soft);
+            border: 1px solid var(--green-border);
+            border-radius: 5px;
+            padding: 0.875rem 1rem;
+            margin: 0.75rem 0;
+            font-size: 0.875rem;
+            color: var(--text);
+        }
+
+        .note strong { color: var(--green); }
+
+        .book-nav {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.875rem var(--page-pad);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8125rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            min-width: 100px;
+            justify-content: center;
+        }
+
+        .nav-btn:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+        .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .dots {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 280px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--border);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .dot.active { background: var(--accent); transform: scale(1.2); }
+        .dot:hover { background: var(--accent); opacity: 0.6; }
+
+        @media (max-width: 768px) {
+            .sidebar-index {
+                position: fixed;
+                top: 0; left: 0; bottom: 0;
+                z-index: 100;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+            }
+            .sidebar-index.open { transform: translateX(0); }
+            .sidebar-backdrop.open { display: block; }
+            .btn-sidebar-toggle { display: block; }
+            .pillars .row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+            .nav-btn span.label { display: none; }
+            .nav-btn { min-width: auto; padding: 0.5rem 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app">
+
+<aside class="sidebar-index" id="sidebarIndex" aria-label="Índice">
+    <div class="sidebar-head">
+        <h2 id="sidebarSectionLabel">Presentación</h2>
+        <div class="section-tabs">
+            <button type="button" class="section-tab active" data-section="presentacion">Presentación del proyecto</button>
+            <button type="button" class="section-tab" data-section="estrategia">Estrategia general</button>
+        </div>
+    </div>
+    <ul class="sidebar-nav" id="sidebarNav"></ul>
+</aside>
+
+<div class="book">
+
+    <header class="book-header">
+        <button class="btn-sidebar-toggle" id="btnSidebarToggle" type="button" aria-label="Abrir índice">☰ Índice</button>
+        <div class="logo">Nova<span>Lead</span></div>
+        <span class="page-indicator" id="pageIndicator">1 / 23</span>
+    </header>
+
+    <div class="pages-viewport section-viewport active" id="viewportPresentacion" data-section="presentacion">
+
+        <article class="page active" data-page="0">
+            <div class="page-inner cover">
+                <span class="tag">Educación · Consultoría · Tecnología</span>
+                <h1>NovaLead</h1>
+                <p class="slogan">Más que aprender, evolucionar.</p>
+                <p class="subtitle">
+                    Ecosistema integral diseñado para impulsar el crecimiento de emprendedores,
+                    equipos comerciales y organizaciones mediante educación, acompañamiento
+                    estratégico e innovación tecnológica con inteligencia artificial.
+                </p>
+                <p class="hint">Usa las flechas ← → o el índice lateral para navegar</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="1">
+            <div class="page-inner">
+                <span class="page-num">Concepto</span>
+                <h2>Concepto general</h2>
+                <p class="lead">
+                    NovaLead es un ecosistema integral de educación, consultoría e innovación
+                    tecnológica diseñado para impulsar el crecimiento de emprendedores,
+                    equipos comerciales y organizaciones.
+                </p>
+                <p>
+                    Busca reducir la brecha entre el conocimiento y la ejecución, proporcionando
+                    un entorno donde aprender, organizar, automatizar y escalar negocios con
+                    metodologías modernas y tecnología especializada.
+                </p>
+                <p>
+                    Más que ofrecer cursos o software, NovaLead crea un espacio donde las personas
+                    adquieren conocimientos, reciben acompañamiento y utilizan soluciones
+                    tecnológicas para convertir objetivos en resultados.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="2">
+            <div class="page-inner">
+                <span class="page-num">Identidad</span>
+                <h2>La combinación de las tres</h2>
+                <p>Aquí es donde NovaLead se diferencia completamente:</p>
+                <ul class="not-list">
+                    <li>No eres <strong>una academia</strong>.</li>
+                    <li>No eres <strong>una consultora</strong>.</li>
+                    <li>No eres <strong>una empresa de software</strong>.</li>
+                </ul>
+                <p>
+                    Eres la <strong>combinación de las tres</strong>: un ecosistema donde educación,
+                    estrategia y tecnología se refuerzan mutuamente para que cada miembro
+                    evolucione de forma integral.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="3">
+            <div class="page-inner">
+                <span class="page-num">Propósito</span>
+                <h2>Misión</h2>
+                <p class="lead">
+                    Desarrollar líderes preparados para afrontar los desafíos del emprendimiento
+                    mediante educación de calidad, consultoría estratégica y soluciones
+                    tecnológicas innovadoras.
+                </p>
+                <p>
+                    Mejorar la productividad y facilitar el crecimiento sostenible de personas
+                    y equipos que construyen negocios basados en relaciones.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="4">
+            <div class="page-inner">
+                <span class="page-num">Propósito</span>
+                <h2>Visión</h2>
+                <p class="lead">
+                    Convertirse en el ecosistema líder de habla hispana en formación,
+                    consultoría y tecnología para emprendedores y organizaciones.
+                </p>
+                <p>
+                    Reconocido por impulsar el desarrollo profesional mediante innovación,
+                    inteligencia artificial y aprendizaje continuo — sin quedar limitado
+                    a un solo sector del mercado.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="5">
+            <div class="page-inner top">
+                <span class="page-num">Filosofía</span>
+                <h2>Los tres pilares</h2>
+                <div class="domain">
+                    <h3>Educación</h3>
+                    <p>El conocimiento transforma personas. La capacitación continua permite tomar mejores decisiones y desarrollar nuevas oportunidades.</p>
+                </div>
+                <div class="domain">
+                    <h3>Consultoría</h3>
+                    <p>Cada negocio enfrenta desafíos distintos. El acompañamiento estratégico convierte el conocimiento en acciones concretas y medibles.</p>
+                </div>
+                <div class="domain">
+                    <h3>Tecnología</h3>
+                    <p>La tecnología debe simplificar procesos y potenciar capacidades. Las herramientas digitales y la IA optimizan la gestión y automatizan tareas.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="6">
+            <div class="page-inner">
+                <span class="page-num">Modelo</span>
+                <h2>Aprender · Implementar · Escalar</h2>
+                <div class="pillars">
+                    <div class="brand">NOVALEAD</div>
+                    <div class="triple">Educación · Consultoría · Tecnología</div>
+                    <div class="row">
+                        <div class="col"><strong>Aprender</strong><span>Academia</span></div>
+                        <div class="col"><strong>Implementar</strong><span>Mentorías</span></div>
+                        <div class="col"><strong>Escalar</strong><span>Plataforma IA</span></div>
+                    </div>
+                    <div class="connector">↓</div>
+                    <div class="row">
+                        <div class="col"><span>Cursos</span></div>
+                        <div class="col"><span>Estrategias</span></div>
+                        <div class="col"><span>CRM · Automatización</span></div>
+                    </div>
+                    <div class="connector">↓</div>
+                    <div class="row">
+                        <div class="col"><span>Certificaciones</span></div>
+                        <div class="col"><span>Acompañamiento</span></div>
+                        <div class="col"><span>Analítica · Killa IA</span></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="7">
+            <div class="page-inner top">
+                <span class="page-num">Oferta</span>
+                <h2>NovaLead Academy</h2>
+                <p>Centro de formación para desarrollar competencias que impulsan el crecimiento.</p>
+                <ul class="pills">
+                    <li>Cursos</li><li>Talleres</li><li>Certificaciones</li>
+                    <li>Bootcamps</li><li>Programas de liderazgo</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="page" data-page="8">
+            <div class="page-inner top">
+                <span class="page-num">Oferta</span>
+                <h2>NovaLead Consulting</h2>
+                <p>Consultoría especializada para convertir conocimiento en resultados medibles.</p>
+                <ul class="pills">
+                    <li>Planes de crecimiento</li><li>Estrategias comerciales</li>
+                    <li>Optimización de procesos</li><li>Mentorías</li>
+                    <li>Acompañamiento personalizado</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="page" data-page="9">
+            <div class="page-inner top">
+                <span class="page-num">Oferta</span>
+                <h2>NovaLead Platform</h2>
+                <p>La plataforma tecnológica que centraliza la gestión diaria del negocio.</p>
+                <div class="grid">
+                    <div class="card"><strong>CRM</strong><span>Prospectos y pipeline</span></div>
+                    <div class="card"><strong>Agenda</strong><span>Organización</span></div>
+                    <div class="card"><strong>Automatizaciones</strong><span>Workflows</span></div>
+                    <div class="card"><strong>Dashboard</strong><span>Indicadores</span></div>
+                    <div class="card"><strong>Academia</strong><span>Formación integrada</span></div>
+                    <div class="card"><strong>Comunidad</strong><span>Red de apoyo</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="10">
+            <div class="page-inner top">
+                <span class="page-num">Oferta</span>
+                <h2>NovaLead AI — Killa <span class="killa-badge">IA</span></h2>
+                <p>El asistente inteligente del ecosistema. Killa acompaña al usuario con contexto del negocio y conocimiento especializado.</p>
+                <ul class="pills">
+                    <li>Coach virtual</li><li>Analista de negocio</li>
+                    <li>Asistente comercial</li><li>Asesor educativo</li>
+                    <li>Organizador de tareas</li><li>Automatización inteligente</li>
+                </ul>
+                <p style="margin-top:1rem;">
+                    Killa consulta documentación de la empresa (RAG), aprende dominios del negocio
+                    y responde con precisión — no depende de información genérica de Internet.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="11">
+            <div class="page-inner">
+                <span class="page-num">Killa · Conocimiento</span>
+                <h2>¿Qué necesita aprender Killa?</h2>
+                <p class="lead">
+                    Esta es la parte más importante del proyecto para construir juntos
+                    la base de conocimiento del socio.
+                </p>
+                <p>
+                    Killa <strong>no debe aprender únicamente de Internet</strong>.
+                    Debe aprender del conocimiento específico del negocio: documentación
+                    oficial, metodologías, productos y procesos reales de cada organización.
+                </p>
+                <div class="highlight">
+                    <p style="margin-bottom:0;">
+                        A continuación se detallan los <strong>9 dominios</strong> de conocimiento
+                        que necesitamos alimentar. Tu aporte en cada uno permitirá que Killa
+                        responda con precisión y contexto real.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="12">
+            <div class="page-inner top">
+                <span class="page-num">Killa · Dominio 1</span>
+                <div class="domain">
+                    <h3>Dominio 1 — Network Marketing</h3>
+                    <ul class="pills">
+                        <li>Historia</li><li>Modelos de negocio</li><li>Ética</li>
+                        <li>Liderazgo</li><li>Desarrollo de equipos</li><li>Cultura organizacional</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h3>Dominio 2 — Planes de compensación</h3>
+                    <p>Modelos que Killa debe comprender:</p>
+                    <ul class="pills">
+                        <li>Uninivel</li><li>Binario</li><li>Matriz</li>
+                        <li>Escalonado</li><li>Breakaway</li><li>Híbridos</li>
+                    </ul>
+                    <p style="margin-top:0.75rem;">Conceptos clave:</p>
+                    <ul class="pills">
+                        <li>Comisiones</li><li>Bonos</li><li>Rango</li><li>Volumen personal</li>
+                        <li>Volumen grupal</li><li>Patrocinio</li><li>Derrame</li><li>Calificaciones</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="13">
+            <div class="page-inner top">
+                <span class="page-num">Killa · Dominio 3</span>
+                <div class="domain">
+                    <h3>Dominio 3 — Productos</h3>
+                    <p>Killa debe conocer por cada empresa:</p>
+                    <ul class="pills">
+                        <li>Catálogos</li><li>Beneficios</li><li>Características</li><li>Preguntas frecuentes</li>
+                    </ul>
+                    <div class="note">
+                        <strong>Importante:</strong> si la plataforma trabaja con distintas empresas,
+                        este conocimiento debe ser específico para cada una. No asumir beneficios
+                        o propiedades que no estén respaldados por documentación oficial.
+                    </div>
+                </div>
+                <div class="domain">
+                    <h3>Dominio 4 — Ventas</h3>
+                    <ul class="pills">
+                        <li>Prospección</li><li>Objeciones</li><li>Cierre de ventas</li>
+                        <li>Seguimiento</li><li>Atención al cliente</li><li>Comunicación profesional</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="14">
+            <div class="page-inner top">
+                <span class="page-num">Killa · Dominios 5-6</span>
+                <div class="domain">
+                    <h3>Dominio 5 — CRM</h3>
+                    <ul class="pills">
+                        <li>Pipeline</li><li>Conversión</li><li>Clientes</li>
+                        <li>Seguimientos</li><li>Estados</li><li>Oportunidades</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h3>Dominio 6 — Finanzas</h3>
+                    <ul class="pills">
+                        <li>Flujo de caja</li><li>Presupuestos</li><li>Rentabilidad</li>
+                        <li>Ahorro</li><li>Educación financiera</li><li>Metas</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="15">
+            <div class="page-inner top">
+                <span class="page-num">Killa · Dominios 7-8</span>
+                <div class="domain">
+                    <h3>Dominio 7 — Automatización</h3>
+                    <ul class="pills">
+                        <li>Triggers</li><li>Workflows</li><li>Eventos</li><li>Reglas</li><li>Procesos</li>
+                    </ul>
+                </div>
+                <div class="domain">
+                    <h3>Dominio 8 — Productividad</h3>
+                    <ul class="pills">
+                        <li>Organización</li><li>Agenda</li><li>Priorización</li>
+                        <li>Objetivos</li><li>Gestión del tiempo</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="16">
+            <div class="page-inner top">
+                <span class="page-num">Killa · Dominio 9</span>
+                <div class="domain">
+                    <h3>Dominio 9 — Documentación propia</h3>
+                    <p>Killa aprende de la información que carguen las empresas:</p>
+                    <ul class="pills">
+                        <li>Manuales</li><li>PDFs</li><li>Presentaciones</li><li>Reglamentos</li>
+                        <li>Catálogos</li><li>Procedimientos</li><li>Preguntas frecuentes</li>
+                    </ul>
+                </div>
+                <h3>RAG — Retrieval-Augmented Generation</h3>
+                <p>
+                    En lugar de reentrenar el modelo cada vez que cambie un documento,
+                    Killa consulta ese conocimiento actualizado cuando responde.
+                </p>
+                <p>
+                    RAG + base de conocimiento estructurada = respuestas consistentes,
+                    verificables y actualizables por organización.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="17">
+            <div class="page-inner">
+                <span class="page-num">Valor</span>
+                <h2>Propuesta de valor</h2>
+                <p class="lead">
+                    NovaLead reúne en un solo ecosistema el conocimiento, la estrategia y la
+                    tecnología que los emprendedores necesitan para desarrollar habilidades,
+                    organizar su trabajo y hacer crecer sus proyectos con apoyo de IA.
+                </p>
+                <div class="highlight">
+                    <p style="margin-bottom:0.5rem;"><strong>La Academia</strong> desarrolla competencias.</p>
+                    <p style="margin-bottom:0.5rem;"><strong>La Consultoría</strong> ayuda a aplicar ese conocimiento en situaciones reales.</p>
+                    <p style="margin-bottom:0;"><strong>La Plataforma</strong> facilita la gestión diaria mediante automatización e inteligencia artificial.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="18">
+            <div class="page-inner top">
+                <span class="page-num">Diferenciación</span>
+                <h2>Lo que hace diferente a NovaLead</h2>
+                <ul>
+                    <li>No compite únicamente con una academia</li>
+                    <li>No compite únicamente con un CRM</li>
+                    <li>No compite únicamente con una consultora</li>
+                </ul>
+                <p>
+                    Integra estos tres elementos en un ecosistema donde cada componente
+                    fortalece al otro. El resultado: evolución real, no solo información aislada.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="19">
+            <div class="page-inner top">
+                <span class="page-num">Mercado</span>
+                <h2>Un mercado más amplio</h2>
+                <p>
+                    NovaLead se posiciona para emprendedores, equipos comerciales y organizaciones
+                    basadas en relaciones — no exclusivamente para un sector.
+                </p>
+                <ul class="pills">
+                    <li>Network Marketing</li><li>Equipos de ventas</li><li>Agencias</li>
+                    <li>Corredores de seguros</li><li>Asesores financieros</li>
+                    <li>Bienes raíces</li><li>Distribuidores</li>
+                    <li>Representantes comerciales</li><li>Consultores independientes</li>
+                </ul>
+                <p>
+                    Network Marketing puede ser una línea de negocio fuerte y especializada,
+                    sin que la marca quede encasillada.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="20">
+            <div class="page-inner top">
+                <span class="page-num">Tecnología</span>
+                <h2>Arquitectura del sistema</h2>
+                <p>Microservicios desacoplados. Todo el tráfico pasa por Laravel como gateway seguro hacia Killa.</p>
+                <div class="flow">
+                    <span class="step">Usuario</span> <span class="arrow">→</span>
+                    <span class="step">Vue</span> <span class="arrow">→</span>
+                    <span class="step">Laravel</span> <span class="arrow">→</span>
+                    <span class="step">Killa</span> <span class="arrow">→</span>
+                    <span class="step">Respuesta</span>
+                </div>
+                <div class="grid">
+                    <div class="card"><strong>api-laravel</strong><span>CRM, pagos, gateway, automatización</span></div>
+                    <div class="card"><strong>api-ia</strong><span>Killa: agentes, RAG, embeddings</span></div>
+                    <div class="card"><strong>Frontend Vue</strong><span>Interfaz NovaLead Platform</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="21">
+            <div class="page-inner top">
+                <span class="page-num">Tecnología</span>
+                <h2>Módulos implementados</h2>
+                <ul>
+                    <li><strong>AI Gateway</strong> — Proxy seguro hacia Killa</li>
+                    <li><strong>Automation Engine</strong> — Workflows, campañas, triggers</li>
+                    <li><strong>Enterprise Event Bus</strong> — Eventos de dominio</li>
+                    <li><strong>Plugin System</strong> — WhatsApp, email, webhooks</li>
+                    <li><strong>Multi-tenant</strong> — Datos aislados por organización</li>
+                </ul>
+                <h3>Agentes de Killa</h3>
+                <ul class="pills"><li>Coach</li><li>Ventas</li><li>CRM</li><li>Finanzas</li><li>Educación</li><li>Productos</li><li>Productividad</li></ul>
+            </div>
+        </article>
+
+        <article class="page" data-page="22">
+            <div class="page-inner top">
+                <span class="page-num">Colaboración</span>
+                <div class="highlight">
+                    <h2>¿Qué información necesitamos del socio?</h2>
+                    <p>Para entrenar a Killa con precisión, necesitamos material por cada dominio:</p>
+                </div>
+                <div class="grid" style="grid-template-columns:1fr; margin-top:0.75rem;">
+                    <div class="card"><strong>Dominio 1 — Network Marketing</strong><span>Historia, modelos, ética, liderazgo, equipos, cultura</span></div>
+                    <div class="card"><strong>Dominio 2 — Compensación</strong><span>Planes por modelo, comisiones, bonos, rangos, volúmenes, calificaciones</span></div>
+                    <div class="card"><strong>Dominio 3 — Productos</strong><span>Catálogos y FAQs oficiales por empresa (documentación verificada)</span></div>
+                    <div class="card"><strong>Dominio 4 — Ventas</strong><span>Prospección, objeciones, cierre, seguimiento, atención al cliente</span></div>
+                    <div class="card"><strong>Dominio 5 — CRM</strong><span>Pipeline, etapas, buenas prácticas de seguimiento y conversión</span></div>
+                    <div class="card"><strong>Dominio 6 — Finanzas</strong><span>Flujo de caja, presupuestos, metas, educación financiera</span></div>
+                    <div class="card"><strong>Dominio 7 — Automatización</strong><span>Procesos, triggers, workflows y reglas del negocio</span></div>
+                    <div class="card"><strong>Dominio 8 — Productividad</strong><span>Organización, agenda, priorización y gestión del tiempo</span></div>
+                    <div class="card"><strong>Dominio 9 — Documentación</strong><span>Manuales, PDFs, reglamentos, procedimientos y FAQs oficiales</span></div>
+                </div>
+                <p style="margin-top:0.75rem; margin-bottom:0;">
+                    Este material alimentará RAG y Knowledge Base por organización.
+                    Cuanto más completo y verificado sea, más precisa será Killa.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+        <div class="pages-viewport section-viewport" id="viewportEstrategia" data-section="estrategia">
+
+        <article class="page" data-page="0">
+            <div class="page-inner cover narrative">
+                <span class="voice-tag">Estrategia general · En mis palabras</span>
+                <h1>Mi estrategia para NovaLead</h1>
+                <p class="slogan">Más que aprender, evolucionar.</p>
+                <p class="subtitle">
+                    Aquí te explico cómo pienso construir el proyecto: los 6 pilares,
+                    el roadmap, el marketing, la comunidad y cómo encaja Killa en todo esto.
+                </p>
+                <p class="hint">No construyo una empresa aislada — construyo un ecosistema</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="1">
+            <div class="page-inner narrative">
+                <span class="page-num">Marco estratégico</span>
+                <h2>Los 6 pilares del proyecto</h2>
+                <p class="lead">
+                    Yo dividiría NovaLead en seis pilares. Cada uno tiene un rol claro
+                    y un orden en el que deben activarse.
+                </p>
+                <div class="grid" style="grid-template-columns:1fr;">
+                    <div class="card"><strong>1. Marca</strong><span>Antes de vender — construir identidad</span></div>
+                    <div class="card"><strong>2. Educación</strong><span>Principal canal de adquisición</span></div>
+                    <div class="card"><strong>3. Comunidad</strong><span>El activo más importante a largo plazo</span></div>
+                    <div class="card"><strong>4. Consultoría</strong><span>Donde monetizo el conocimiento</span></div>
+                    <div class="card"><strong>5. Plataforma</strong><span>El software — consecuencia natural, no el primer paso</span></div>
+                    <div class="card"><strong>6. Inteligencia Artificial</strong><span>Killa — mentor, no chatbot</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="2">
+            <div class="page-inner narrative">
+                <span class="page-num">Pilar 1</span>
+                <p class="pilar-num">Pilar 1 — Marca</p>
+                <h2>Antes de vender, construir marca</h2>
+                <p>
+                    Para mí, lo primero no es vender software. Es que la gente entienda
+                    qué es NovaLead y por qué existe.
+                </p>
+                <p>La pregunta que quiero que todos puedan responder:</p>
+                <p class="lead"><em>¿Qué es NovaLead?</em></p>
+                <div class="highlight">
+                    <p style="margin-bottom:0;">
+                        NovaLead es una <strong>comunidad</strong> que ayuda a emprendedores a crecer
+                        mediante educación, consultoría e inteligencia artificial.
+                    </p>
+                </div>
+                <div class="dont-say"><strong>No decir:</strong> «Es un CRM.» Eso reduce todo el ecosistema a una herramienta.</div>
+            </div>
+        </article>
+
+        <article class="page" data-page="3">
+            <div class="page-inner top narrative">
+                <span class="page-num">Pilar 2</span>
+                <p class="pilar-num">Pilar 2 — Educación</p>
+                <h2>Mi principal canal de adquisición</h2>
+                <p>La educación es la puerta de entrada. Por eso crearía:</p>
+                <ul class="pills">
+                    <li>Cursos gratuitos</li><li>Masterclass</li><li>Eventos</li><li>Workshops</li>
+                    <li>Bootcamps</li><li>Charlas</li><li>Podcast</li><li>YouTube</li>
+                    <li>Newsletter</li><li>Blog</li>
+                </ul>
+                <p style="margin-top:0.75rem;">
+                    Cada contenido terminaría con el mismo mensaje:
+                    <em>«Todo esto lo puedes gestionar desde NovaLead Platform.»</em>
+                    Sin presión de venta — solo mostrar que existe una herramienta para ejecutar.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="4">
+            <div class="page-inner top narrative">
+                <span class="page-num">Pilar 3</span>
+                <p class="pilar-num">Pilar 3 — Comunidad</p>
+                <h2>El activo más importante</h2>
+                <p>
+                    Creo que la comunidad será el activo más valioso de NovaLead.
+                    No es un extra: es el corazón del ecosistema.
+                </p>
+                <ul class="pills">
+                    <li>Foro</li><li>Comunidad privada</li><li>Eventos</li><li>Networking</li>
+                    <li>Retos</li><li>Mentorías grupales</li><li>Rankings</li><li>Reconocimientos</li>
+                </ul>
+                <p style="margin-top:0.75rem;">
+                    Aquí las personas no solo aprenden: se conectan, compiten sanamente
+                    y sienten que pertenecen a algo más grande.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="5">
+            <div class="page-inner top narrative">
+                <span class="page-num">Pilar 4</span>
+                <p class="pilar-num">Pilar 4 — Consultoría</p>
+                <h2>Aquí monetizo</h2>
+                <p>
+                    La consultoría es donde el conocimiento se convierte en ingresos.
+                    Ofrecería servicios de alto valor para quien ya confía en la marca:
+                </p>
+                <ul class="pills">
+                    <li>Análisis</li><li>Optimización</li><li>Implementación</li>
+                    <li>Capacitaciones</li><li>Mentorías personalizadas</li>
+                </ul>
+                <p>
+                    No vendo consultoría a frío. La vendo a quien ya pasó por la educación
+                    y la comunidad y necesita acompañamiento más profundo.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="6">
+            <div class="page-inner narrative">
+                <span class="page-num">Pilar 5</span>
+                <p class="pilar-num">Pilar 5 — Plataforma</p>
+                <h2>El software no se vende primero</h2>
+                <p class="lead">
+                    NovaLead Platform no es el primer paso. Es la consecuencia natural
+                    del recorrido del usuario.
+                </p>
+                <p>Cuando alguien estudia, implementa y crece, empieza a necesitar herramientas:</p>
+                <ul>
+                    <li>Organizar prospectos</li>
+                    <li>Automatizar seguimientos</li>
+                    <li>Ver indicadores</li>
+                    <li>Gestionar su agenda y su equipo</li>
+                </ul>
+                <p>Ahí aparece la plataforma — no como obligación, sino como solución lógica.</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="7">
+            <div class="page-inner top narrative">
+                <span class="page-num">Pilar 6</span>
+                <p class="pilar-num">Pilar 6 — Inteligencia Artificial</p>
+                <h2>Killa no será un chatbot</h2>
+                <p>
+                    Killa será un <strong>mentor</strong>. No solo responde preguntas:
+                    analiza, propone y automatiza.
+                </p>
+                <p><strong>Ejemplo:</strong> el usuario pregunta <em>«¿Cómo organizo mi semana?»</em></p>
+                <p>Killa no lanza un párrafo genérico. Le ayuda a priorizar, le propone acciones,
+                    puede recordarle tareas y conectar con su CRM y su agenda.</p>
+                <ul class="pills"><li>Analiza</li><li>Propone</li><li>Automatiza</li><li>Acompaña</li></ul>
+            </div>
+        </article>
+
+        <article class="page" data-page="8">
+            <div class="page-inner top narrative">
+                <span class="page-num">Roadmap</span>
+                <h2>Mi roadmap en 6 etapas</h2>
+                <p>Así ordenaría la construcción del ecosistema en el tiempo:</p>
+                <div class="roadmap-item"><h3>Etapa 1 — Marca</h3><p>Página web, contenido, YouTube, TikTok, Facebook, LinkedIn, Telegram.</p></div>
+                <div class="roadmap-item"><h3>Etapa 2 — Academia</h3><p>Cursos, certificaciones, eventos.</p></div>
+                <div class="roadmap-item"><h3>Etapa 3 — Consultoría</h3><p>Mentorías y programas especializados.</p></div>
+            </div>
+        </article>
+
+        <article class="page" data-page="9">
+            <div class="page-inner top narrative">
+                <span class="page-num">Roadmap · cont.</span>
+                <div class="roadmap-item"><h3>Etapa 4 — Comunidad</h3><p>Telegram, eventos, networking activo.</p></div>
+                <div class="roadmap-item"><h3>Etapa 5 — Lanzamiento plataforma</h3><p>CRM, Killa, agenda, automatización.</p></div>
+                <div class="roadmap-item"><h3>Etapa 6 — Escalamiento</h3><p>Empresas, licencias, API, marketplace.</p></div>
+                <p style="margin-top:0.75rem;">
+                    Cada etapa valida la anterior. No lanzo la plataforma al mercado
+                    sin tener audiencia, confianza y casos de uso reales.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="10">
+            <div class="page-inner top narrative">
+                <span class="page-num">Marketing</span>
+                <h2>Cambiaría completamente el enfoque</h2>
+                <p class="lead">No haría publicidad diciendo «compra mi CRM».</p>
+                <p>Haría <strong>contenido de valor</strong> que resuelva problemas reales:</p>
+                <ul class="pills">
+                    <li>Cómo entender un plan de compensación</li><li>Cómo conseguir prospectos</li>
+                    <li>Cómo vender sin presionar</li><li>Cómo organizar tu negocio</li>
+                    <li>Cómo automatizar seguimientos</li><li>Cómo usar IA</li>
+                </ul>
+                <p style="margin-top:0.75rem;">Cada video o artículo termina en: <strong>NovaLead Academy</strong>.</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="11">
+            <div class="page-inner narrative">
+                <span class="page-num">Embudo</span>
+                <h2>Mi embudo de conversión</h2>
+                <p>La plataforma es el último paso, no el primero:</p>
+                <div class="funnel">
+                    <span class="f-step">YouTube</span><span class="f-arrow">↓</span>
+                    <span class="f-step">TikTok · Facebook · Instagram</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Blog</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Landing</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Curso gratuito</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Telegram</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Comunidad</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Webinar</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Mentoría</span><span class="f-arrow">↓</span>
+                    <span class="f-step">NovaLead Platform</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="12">
+            <div class="page-inner narrative">
+                <span class="page-num">Telegram</span>
+                <h2>¿Reemplazar WhatsApp? No.</h2>
+                <p class="lead">La estrategia contempla usar ambos canales. Estas son las razones.</p>
+                <p>
+                    La mayoría del público al que NovaLead apunta ya utiliza WhatsApp de forma habitual.
+                    Exigir un cambio de aplicación desde el primer contacto añade fricción y puede reducir las conversiones.
+                </p>
+                <p>
+                    Telegram, en cambio, ofrece ventajas técnicas importantes para comunidad
+                    y automatización: bots, API abierta, canales, grupos, archivos grandes y velocidad.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="13">
+            <div class="page-inner narrative">
+                <span class="page-num">Captación</span>
+                <h2>Lo que haría en la captación</h2>
+                <div class="funnel">
+                    <span class="f-step">Publicidad</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Landing</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Registro</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Usuario elige: WhatsApp o Telegram</span>
+                </div>
+                <p><strong>No obligaría</strong> a nadie a usar una sola app. Respeto dónde ya está el usuario.</p>
+                <p>Ventajas de Telegram para NovaLead: bots, automatización, canales, comunidad escalable y menos dependencia de terceros para ciertas funciones.</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="14">
+            <div class="page-inner top narrative">
+                <span class="page-num">Comunidad</span>
+                <h2>Mi estructura en Telegram</h2>
+                <div class="funnel">
+                    <span class="f-step">Canal oficial</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Grupo comunidad</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Killa (bot)</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Cursos · Eventos · Noticias · Mentorías</span>
+                </div>
+                <p>Telegram sería el campus digital de NovaLead: contenido exclusivo, interacción y automatización en un solo lugar.</p>
+            </div>
+        </article>
+
+        <article class="page" data-page="15">
+            <div class="page-inner top narrative">
+                <span class="page-num">Killa</span>
+                <h2>Killa dentro de Telegram</h2>
+                <p>Imagina esto: el usuario escribe <em>«Hola»</em> y Killa responde, enseña, recuerda, manda cursos, agenda reuniones y responde preguntas — todo dentro de Telegram.</p>
+                <ul>
+                    <li>Le enseña con contenido de la Academy</li>
+                    <li>Le recuerda seguimientos pendientes</li>
+                    <li>Le manda recursos según su etapa</li>
+                    <li>Le agenda mentorías</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="page" data-page="16">
+            <div class="page-inner narrative">
+                <span class="page-num">Captación</span>
+                <h2>No haría publicidad directa a Telegram</h2>
+                <p>Mi flujo de captación sería:</p>
+                <div class="funnel">
+                    <span class="f-step">Contenido</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Landing</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Lead magnet</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Registro</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Curso gratuito</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Telegram</span><span class="f-arrow">↓</span>
+                    <span class="f-step">Comunidad → Mentoría → Plataforma</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="17">
+            <div class="page-inner top narrative">
+                <span class="page-num">Academy</span>
+                <h2>Los cursos con los que empezaría</h2>
+                <p>Estos 10 módulos serían la base de NovaLead Academy:</p>
+                <div class="grid" style="grid-template-columns:1fr 1fr;">
+                    <div class="card"><strong>Módulo 1</strong><span>Mentalidad</span></div>
+                    <div class="card"><strong>Módulo 2</strong><span>Plan de compensación</span></div>
+                    <div class="card"><strong>Módulo 3</strong><span>Prospección</span></div>
+                    <div class="card"><strong>Módulo 4</strong><span>Ventas</span></div>
+                    <div class="card"><strong>Módulo 5</strong><span>Seguimiento</span></div>
+                    <div class="card"><strong>Módulo 6</strong><span>Marca personal</span></div>
+                    <div class="card"><strong>Módulo 7</strong><span>Finanzas</span></div>
+                    <div class="card"><strong>Módulo 8</strong><span>IA</span></div>
+                    <div class="card"><strong>Módulo 9</strong><span>Automatización</span></div>
+                    <div class="card"><strong>Módulo 10</strong><span>Liderazgo</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="18">
+            <div class="page-inner narrative">
+                <span class="page-num">Killa</span>
+                <h2>Killa no solo responde — analiza</h2>
+                <p><strong>Ejemplo de lo que quiero que haga:</strong></p>
+                <div class="funnel" style="text-align:left; line-height:1.7;">
+                    <p style="margin-bottom:0.5rem;">Killa detecta: <em>«Hace una semana no contactaste prospectos.»</em></p>
+                    <span class="f-arrow">↓</span>
+                    <p style="margin-bottom:0.5rem;">Te envía un recordatorio.</p>
+                    <span class="f-arrow">↓</span>
+                    <p style="margin-bottom:0.5rem;">Te recomienda qué hacer.</p>
+                    <span class="f-arrow">↓</span>
+                    <p style="margin-bottom:0.5rem;">Genera un mensaje de seguimiento.</p>
+                    <span class="f-arrow">↓</span>
+                    <p style="margin-bottom:0;">Programa el seguimiento en tu agenda.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="19">
+            <div class="page-inner narrative">
+                <span class="page-num">Ecosistema</span>
+                <h2>No construyo una empresa — construyo un ecosistema</h2>
+                <div class="eco-stack">
+                    <div class="eco-item"><strong>NOVALEAD</strong></div>
+                    <div class="eco-item"><strong>Academy</strong><span class="eco-sub">↓ Aprendes</span></div>
+                    <div class="eco-item"><strong>Consulting</strong><span class="eco-sub">↓ Implementas</span></div>
+                    <div class="eco-item"><strong>Community</strong><span class="eco-sub">↓ Conectas</span></div>
+                    <div class="eco-item"><strong>Platform</strong><span class="eco-sub">↓ Organizas</span></div>
+                    <div class="eco-item"><strong>Automation</strong><span class="eco-sub">↓ Escalas</span></div>
+                    <div class="eco-item"><strong>Killa IA</strong><span class="eco-sub">↓ Te acompaña en todo el camino</span></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="page" data-page="20">
+            <div class="page-inner top narrative">
+                <span class="page-num">Primer año</span>
+                <h2>Mi estrategia durante el primer año</h2>
+                <p>
+                    No invertiría grandes recursos en publicidad desde el principio.
+                    Primero validaría que las personas obtienen resultados reales con la metodología.
+                </p>
+                <div class="roadmap-item"><h3>1. Crear autoridad</h3><p>Contenido gratuito, webinars, talleres y comunidad activa.</p></div>
+                <div class="roadmap-item"><h3>2. Crear confianza</h3><p>Curso introductorio, mentorías y casos de éxito documentados.</p></div>
+                <div class="roadmap-item"><h3>3. Introducir la plataforma</h3><p>Cuando ya tengan un proceso, mostrar cómo la plataforma ahorra tiempo.</p></div>
+                <div class="roadmap-item"><h3>4. Escalar</h3><p>Automatizaciones, IA, planes de pago y alianzas con líderes y empresas.</p></div>
+            </div>
+        </article>
+
+        <article class="page" data-page="21">
+            <div class="page-inner narrative">
+                <span class="page-num">WhatsApp + Telegram</span>
+                <h2>WhatsApp: la puerta. Telegram: el campus.</h2>
+                <p class="lead">No intento reemplazar WhatsApp. Lo uso estratégicamente.</p>
+                <div class="grid" style="grid-template-columns:1fr;">
+                    <div class="card"><strong>WhatsApp</strong><span>Contacto inicial, soporte y conversaciones donde el usuario ya está cómodo.</span></div>
+                    <div class="card"><strong>Telegram</strong><span>Centro de la comunidad: canales, grupos, bots, archivos, automatizaciones y contenido exclusivo.</span></div>
+                </div>
+                <p style="margin-top:0.75rem;">
+                    Aprovecho la adopción masiva de WhatsApp sin renunciar a las ventajas
+                    técnicas de Telegram para construir comunidad y automatizar la interacción.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="22">
+            <div class="page-inner narrative">
+                <span class="page-num">Conocimiento</span>
+                <h2>Lo que Killa necesita aprender</h2>
+                <p>
+                    Para que Killa sea un mentor real, necesita conocimiento del negocio
+                    en 9 dominios: Network Marketing, compensación, productos, ventas,
+                    CRM, finanzas, automatización, productividad y documentación propia (RAG).
+                </p>
+                <p>
+                    Eso es lo que necesito construir contigo como socio: material verificado,
+                    específico por empresa y actualizable sin reentrenar el modelo.
+                </p>
+            </div>
+        </article>
+
+        <article class="page" data-page="23">
+            <div class="page-inner narrative">
+                <span class="page-num">Colaboración</span>
+                <div class="highlight">
+                    <h2>Lo que necesito de ti</h2>
+                    <p>
+                        Esta estrategia solo funciona si el contenido es real y profundo.
+                        Tu experiencia alimenta la Academy, la consultoría y el cerebro de Killa.
+                    </p>
+                    <p>
+                        Juntos podemos construir algo que no sea solo software ni solo cursos:
+                        un ecosistema donde la gente realmente evolucione.
+                    </p>
+                    <p style="margin-bottom:0;"><em>Más que aprender, evolucionar.</em></p>
+                </div>
+            </div>
+        </article>
+
+    </div>
+    <nav class="book-nav" aria-label="Navegación del libro">
+        <button class="nav-btn" id="btnPrev" type="button" disabled>
+            <span>←</span> <span class="label">Anterior</span>
+        </button>
+        <div class="dots" id="dots"></div>
+        <button class="nav-btn" id="btnNext" type="button">
+            <span class="label">Siguiente</span> <span>→</span>
+        </button>
+    </nav>
+
+</div>
+</div>
+
+<script>
+(function () {
+    const SECTIONS = {
+        presentacion: {
+            label: 'Presentación',
+            viewport: document.getElementById('viewportPresentacion'),
+            titles: [
+                'Portada',
+                'Concepto general',
+                'La combinación de las tres',
+                'Misión',
+                'Visión',
+                'Filosofía — Pilares',
+                'Aprender · Implementar · Escalar',
+                'NovaLead Academy',
+                'NovaLead Consulting',
+                'NovaLead Platform',
+                'NovaLead AI — Killa',
+                '¿Qué debe aprender Killa?',
+                'Dominios 1-2 — NM y Compensación',
+                'Dominios 3-4 — Productos y Ventas',
+                'Dominios 5-6 — CRM y Finanzas',
+                'Dominios 7-8 — Automatización',
+                'Dominio 9 — Documentación y RAG',
+                'Propuesta de valor',
+                'Diferenciación',
+                'Mercado amplio',
+                'Arquitectura',
+                'Módulos implementados',
+                'Colaboración — 9 dominios'
+            ],
+            killaFrom: 11,
+            greenFrom: 20
+        },
+        estrategia: {
+            label: 'Estrategia general',
+            viewport: document.getElementById('viewportEstrategia'),
+            titles: [
+                'Mi estrategia NovaLead',
+                'Los 6 pilares',
+                'Pilar 1 — Marca',
+                'Pilar 2 — Educación',
+                'Pilar 3 — Comunidad',
+                'Pilar 4 — Consultoría',
+                'Pilar 5 — Plataforma',
+                'Pilar 6 — Killa IA',
+                'Roadmap · Etapas 1-3',
+                'Roadmap · Etapas 4-6',
+                'Marketing · Contenido',
+                'Embudo de conversión',
+                'WhatsApp vs Telegram',
+                'Captación · Elección de canal',
+                'Comunidad en Telegram',
+                'Killa en Telegram',
+                'Flujo de captación',
+                '10 módulos Academy',
+                'Killa analiza y actúa',
+                'El ecosistema completo',
+                'Estrategia primer año',
+                'WhatsApp puerta · Telegram campus',
+                'Conocimiento para Killa',
+                'Lo que necesito de ti'
+            ],
+            killaFrom: 7,
+            greenFrom: 15
+        }
+    };
+
+    let activeSection = 'presentacion';
+    let current = 0;
+
+    const indicator = document.getElementById('pageIndicator');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const dotsContainer = document.getElementById('dots');
+    const sidebarNav = document.getElementById('sidebarNav');
+    const sidebarIndex = document.getElementById('sidebarIndex');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const btnSidebarToggle = document.getElementById('btnSidebarToggle');
+    const sidebarSectionLabel = document.getElementById('sidebarSectionLabel');
+    const sectionTabs = document.querySelectorAll('.section-tab');
+
+    function getConfig() { return SECTIONS[activeSection]; }
+
+    function getPages() {
+        return getConfig().viewport.querySelectorAll('.page');
+    }
+
+    function buildSidebar() {
+        const cfg = getConfig();
+        sidebarNav.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        cfg.titles.forEach((title, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === current ? ' active' : '');
+            dot.setAttribute('aria-label', 'Página ' + (i + 1));
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+
+            const li = document.createElement('li');
+            if (cfg.killaFrom !== null && cfg.greenFrom !== null) {
+                if (i >= cfg.killaFrom && i < cfg.greenFrom) li.classList.add('green');
+                if (i === cfg.killaFrom) li.classList.add('green-section-start');
+                if (i >= cfg.greenFrom) {
+                    li.classList.add('green');
+                    if (i === cfg.greenFrom) li.classList.add('green-section-start');
+                }
+            } else if (cfg.killaFrom !== null && i >= cfg.killaFrom) {
+                li.classList.add('green');
+                if (i === cfg.killaFrom) li.classList.add('green-section-start');
+            }
+
+            const btn = document.createElement('button');
+            btn.className = i === current ? 'active' : '';
+            btn.innerHTML = '<span class="nav-num">' + (i + 1) + '</span><span class="nav-title">' + title + '</span>';
+            btn.addEventListener('click', () => { goTo(i); closeSidebar(); });
+            li.appendChild(btn);
+            sidebarNav.appendChild(li);
+        });
+    }
+
+    function goTo(index) {
+        const pages = getPages();
+        const total = pages.length;
+        if (index < 0 || index >= total || index === current) return;
+
+        const prev = pages[current];
+        const next = pages[index];
+        const direction = index > current ? 1 : -1;
+
+        prev.classList.remove('active');
+        if (direction < 0) prev.classList.add('exit-left');
+        setTimeout(() => prev.classList.remove('exit-left'), 350);
+
+        next.classList.add('active');
+        next.scrollTop = 0;
+        current = index;
+        updateUI();
+    }
+
+    function updateUI() {
+        const pages = getPages();
+        const total = pages.length;
+        const dots = dotsContainer.querySelectorAll('.dot');
+        const sidebarBtns = sidebarNav.querySelectorAll('button');
+
+        indicator.textContent = (current + 1) + ' / ' + total;
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        sidebarBtns.forEach((btn, i) => {
+            const isActive = i === current;
+            btn.classList.toggle('active', isActive);
+            if (isActive) btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+    }
+
+    function switchSection(name) {
+        if (name === activeSection) return;
+
+        const prevCfg = SECTIONS[activeSection];
+        prevCfg.viewport.classList.remove('active');
+        prevCfg.viewport.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+        activeSection = name;
+        current = 0;
+        const cfg = getConfig();
+        cfg.viewport.classList.add('active');
+        cfg.viewport.querySelectorAll('.page')[0].classList.add('active');
+
+        sidebarSectionLabel.textContent = cfg.label;
+        sidebarIndex.classList.toggle('mode-estrategia', name === 'estrategia');
+        sectionTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.section === name));
+
+        buildSidebar();
+        updateUI();
+        closeSidebar();
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    btnNext.addEventListener('click', next);
+    btnPrev.addEventListener('click', prev);
+
+    sectionTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchSection(tab.dataset.section));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (sidebarIndex.classList.contains('open')) {
+            if (e.key === 'Escape') closeSidebar();
+            return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    function bindSwipe(viewport) {
+        let touchStartX = 0;
+        viewport.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+            if (activeSection !== viewport.dataset.section) return;
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+        }, { passive: true });
+    }
+
+    bindSwipe(document.getElementById('viewportPresentacion'));
+    bindSwipe(document.getElementById('viewportEstrategia'));
+
+    function openSidebar() {
+        sidebarIndex.classList.add('open');
+        sidebarBackdrop.classList.add('open');
+    }
+
+    function closeSidebar() {
+        sidebarIndex.classList.remove('open');
+        sidebarBackdrop.classList.remove('open');
+    }
+
+    btnSidebarToggle.addEventListener('click', openSidebar);
+    sidebarBackdrop.addEventListener('click', closeSidebar);
+
+    buildSidebar();
+    updateUI();
+})();
+</script>
+
+</body>
+</html>
